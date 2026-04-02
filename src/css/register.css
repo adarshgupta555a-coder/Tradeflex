@@ -1,0 +1,224 @@
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #E56B15; border-radius: 10px; }
+
+  /* Gradient text */
+  .grad-text {
+    background: linear-gradient(135deg, #E56B15, #ff9a4a, #E56B15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255,255,255,0.035);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .glass-orange {
+    background: rgba(229,107,21,0.07);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(229,107,21,0.18);
+  }
+
+  /* Shimmer button */
+  .shimmer-btn {
+    background: linear-gradient(90deg, #E56B15 0%, #ff9a4a 50%, #E56B15 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2.5s linear infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  /* Input / Select / Textarea base */
+  .field {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+    padding: 13px 18px;
+    font-size: 0.875rem;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field::placeholder { color: rgba(255,255,255,0.22); }
+  .field:focus {
+    border-color: rgba(229,107,21,0.65);
+    box-shadow: 0 0 0 3px rgba(229,107,21,0.12), 0 0 24px rgba(229,107,21,0.08);
+    background: rgba(229,107,21,0.04);
+  }
+
+  /* Select dropdown arrow */
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #E56B15;
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+  select.field option {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  /* Date input calendar icon color (Chrome) */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(60%) sepia(80%) saturate(600%) hue-rotate(10deg);
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  /* Radio custom */
+  .radio-group { display: flex; gap: 14px; flex-wrap: wrap; }
+  .radio-option { position: relative; }
+  .radio-option input[type="radio"] { display: none; }
+  .radio-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .radio-option label::before {
+    content: '';
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(229,107,21,0.4);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .radio-option input[type="radio"]:checked + label {
+    background: rgba(229,107,21,0.12);
+    border-color: rgba(229,107,21,0.55);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(229,107,21,0.12);
+  }
+  .radio-option input[type="radio"]:checked + label::before {
+    background: #E56B15;
+    border-color: #E56B15;
+    box-shadow: 0 0 8px rgba(229,107,21,0.5);
+  }
+
+  /* Label */
+  .field-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-bottom: 8px;
+  }
+  .required-dot::after {
+    content: ' *';
+    color: #E56B15;
+  }
+
+  /* Step indicator dots */
+  .step-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    transition: all 0.3s;
+  }
+  .step-dot.active {
+    background: #E56B15;
+    box-shadow: 0 0 10px rgba(229,107,21,0.5);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* Floating orb */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* BG grid */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(229,107,21,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(229,107,21,0.03) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Section divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 6px 0 20px;
+  }
+  .section-divider span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E56B15;
+    white-space: nowrap;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(229,107,21,0.25), transparent);
+  }
+
+  /* Pulse animation */
+  @keyframes pulse2 {
+    0%,100% { opacity:1; } 50% { opacity:0.35; }
+  }
+  .pulse2 { animation: pulse2 2s ease-in-out infinite; }
+
+  /* Float anim */
+  @keyframes floatY {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Card hover */
+  .form-card {
+    transition: box-shadow 0.4s ease;
+  }
+
+  /* Reset button */
+  .reset-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .reset-btn:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border-color: rgba(255,255,255,0.2);
+  }

@@ -1,0 +1,372 @@
+       @import "tailwindcss";
+       @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+
+       * {
+           font-family: 'Poppins', sans-serif;
+           box-sizing: border-box;
+       }
+
+       :root {
+           /* COLORS */
+           --color-orange: #E56B15;
+           --color-orange-dark: #c45a0f;
+           --color-orange-light: #ff8533;
+
+           --color-dark: #111111;
+           --color-dark-2: #181818;
+           --color-dark-3: #1e1e1e;
+           --color-dark-4: #252525;
+
+           /* FONT */
+           --font-poppins: "Poppins", sans-serif;
+       }
+
+
+
+       /* ADD MORE KEYFRAMES SAME WAY */
+
+       html {
+           scroll-behavior: smooth;
+       }
+
+       body {
+           background: #111111;
+           color: #fff;
+           overflow-x: hidden;
+       }
+
+       /* Scrollbar */
+       ::-webkit-scrollbar {
+           width: 5px;
+       }
+
+       ::-webkit-scrollbar-track {
+           background: #111;
+       }
+
+       ::-webkit-scrollbar-thumb {
+           background: #E56B15;
+           border-radius: 10px;
+       }
+
+       /* Glassmorphism */
+       .glass {
+           background: rgba(255, 255, 255, 0.04);
+           backdrop-filter: blur(20px);
+           -webkit-backdrop-filter: blur(20px);
+           border: 1px solid rgba(255, 255, 255, 0.08);
+       }
+
+       .glass-orange {
+           background: rgba(229, 107, 21, 0.08);
+           backdrop-filter: blur(20px);
+           border: 1px solid rgba(229, 107, 21, 0.2);
+       }
+
+       /* Orange Glow */
+       .glow-orange {
+           box-shadow: 0 0 30px rgba(229, 107, 21, 0.4), 0 0 60px rgba(229, 107, 21, 0.15);
+       }
+
+       .glow-text {
+           text-shadow: 0 0 30px rgba(229, 107, 21, 0.6);
+       }
+
+       .glow-border {
+           border: 1px solid rgba(229, 107, 21, 0.5);
+           box-shadow: 0 0 20px rgba(229, 107, 21, 0.2);
+       }
+
+       /* Gradient text */
+       .grad-text {
+           background: linear-gradient(135deg, #E56B15, #ff9a4a, #E56B15);
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+           background-clip: text;
+       }
+
+       /* Mobile Phone Mockup */
+       .phone-mockup {
+           width: 260px;
+           height: 530px;
+           border-radius: 40px;
+           background: linear-gradient(145deg, #1a1a1a, #252525);
+           border: 2px solid rgba(229, 107, 21, 0.4);
+           box-shadow: 0 0 60px rgba(229, 107, 21, 0.25), 0 40px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+           position: relative;
+           overflow: hidden;
+       }
+
+       .phone-screen {
+           position: absolute;
+           inset: 12px;
+           border-radius: 30px;
+           background: #0d0d0d;
+           overflow: hidden;
+       }
+
+       .phone-notch {
+           width: 80px;
+           height: 22px;
+           background: #0d0d0d;
+           border-radius: 0 0 16px 16px;
+           margin: 0 auto;
+           position: relative;
+           z-index: 10;
+       }
+
+       /* Sticky scroll illusion */
+       .scroll-phone-container {
+           position: sticky;
+           top: 80px;
+           height: 530px;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+       }
+
+       /* Animated chart line SVG */
+       .chart-line {
+           stroke-dasharray: 400;
+           stroke-dashoffset: 0;
+           animation: linechart 3s ease-in-out infinite alternate;
+       }
+
+       /* Ticker */
+       .ticker-wrap {
+           overflow: hidden;
+           white-space: nowrap;
+       }
+
+       .ticker-inner {
+           display: inline-block;
+           animation: ticker 20s linear infinite;
+       }
+
+       /* Navbar */
+       .nav-link {
+           position: relative;
+       }
+
+       .nav-link::after {
+           content: '';
+           position: absolute;
+           bottom: -2px;
+           left: 0;
+           width: 0;
+           height: 2px;
+           background: #E56B15;
+           transition: width 0.3s;
+       }
+
+       .nav-link:hover::after {
+           width: 100%;
+       }
+
+       /* Card hover */
+       .service-card {
+           transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+       }
+
+       .service-card:hover {
+           transform: translateY(-10px) scale(1.02);
+           border-color: rgba(229, 107, 21, 0.6) !important;
+           box-shadow: 0 20px 60px rgba(229, 107, 21, 0.2), 0 0 0 1px rgba(229, 107, 21, 0.3);
+       }
+
+       /* Floating badges */
+       .stat-badge {
+           animation: float 4s ease-in-out infinite;
+       }
+
+       /* BG Grid */
+       .bg-grid {
+           background-image:
+               linear-gradient(rgba(229, 107, 21, 0.04) 1px, transparent 1px),
+               linear-gradient(90deg, rgba(229, 107, 21, 0.04) 1px, transparent 1px);
+           background-size: 60px 60px;
+       }
+
+       /* Gradient orb */
+       .orb {
+           position: absolute;
+           border-radius: 50%;
+           filter: blur(80px);
+           pointer-events: none;
+       }
+
+       /* Input focus */
+       .form-input:focus {
+           outline: none;
+           border-color: rgba(229, 107, 21, 0.6);
+           box-shadow: 0 0 20px rgba(229, 107, 21, 0.15);
+       }
+
+       /* Star rating */
+       .star {
+           color: #E56B15;
+       }
+
+       /* Shimmer effect */
+       .shimmer-btn {
+           background: linear-gradient(90deg, #E56B15 0%, #ff9a4a 50%, #E56B15 100%);
+           background-size: 200% 100%;
+           animation: shimmer 2.5s linear infinite;
+       }
+
+       /* Responsive hamburger */
+       #menu-toggle:checked~#mobile-menu {
+           display: flex;
+       }
+
+       /* ── Testimonial Infinite Slider ── */
+
+       /* Outer viewport: clips the overflowing track, adds edge fades */
+       .slider-viewport {
+           overflow: hidden;
+           position: relative;
+           cursor: grab;
+           /* Faded edges for premium feel */
+           -webkit-mask-image: linear-gradient(to right,
+                   transparent 0%,
+                   black 6%,
+                   black 94%,
+                   transparent 100%);
+           mask-image: linear-gradient(to right,
+                   transparent 0%,
+                   black 6%,
+                   black 94%,
+                   transparent 100%);
+       }
+
+       .slider-viewport:active {
+           cursor: grabbing;
+       }
+
+       /* Allow manual horizontal scroll while keeping auto-scroll feel */
+       .slider-scroll-layer {
+           overflow-x: auto;
+           overflow-y: hidden;
+           scroll-snap-type: x mandatory;
+           -webkit-overflow-scrolling: touch;
+           /* Hide scrollbar cross-browser */
+           scrollbar-width: none;
+           /* Firefox */
+           -ms-overflow-style: none;
+           /* IE/Edge */
+       }
+
+       .slider-scroll-layer::-webkit-scrollbar {
+           display: none;
+       }
+
+       /* Chrome/Safari */
+
+       /* The animating track — holds TWO copies of all cards for seamless loop */
+       .slider-track {
+           display: flex;
+           flex-direction: row;
+           gap: 20px;
+           width: max-content;
+           padding: 12px 4px;
+           animation: sliderScroll 60s linear infinite;
+           will-change: transform;
+       }
+
+       /* Pause-on-hover: target the track when the VIEWPORT is hovered */
+       .slider-viewport:hover .slider-track {
+           animation-play-state: paused;
+       }
+
+       .slider-track-reverse {
+           display: flex;
+           flex-direction: row;
+           gap: 20px;
+           width: max-content;
+           padding: 12px 4px;
+           animation: sliderScrollReverse 60s linear infinite;
+           will-change: transform;
+       }
+
+       .slider-viewport:hover .slider-track-reverse {
+           animation-play-state: paused;
+       }
+
+       @keyframes sliderScroll {
+           0% {
+               transform: translateX(0);
+           }
+
+           100% {
+               transform: translateX(-50%);
+           }
+
+           /* exactly one full set = seamless */
+       }
+
+
+       @keyframes sliderScrollReverse {
+           0% {
+               transform: translateX(-50%);
+           }
+
+           100% {
+               transform: translateX(0%);
+           }
+
+           /* exactly one full set = seamless */
+       }
+
+       /* Individual card */
+       .test-card {
+           flex-shrink: 0;
+           min-width: 300px;
+           max-width: 300px;
+           scroll-snap-align: start;
+           transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+               border-color 0.3s ease,
+               box-shadow 0.3s ease;
+       }
+
+       .test-card:hover {
+           transform: translateY(-8px) scale(1.025);
+           border-color: rgba(229, 107, 21, 0.55) !important;
+           box-shadow:
+               0 0 0 1px rgba(229, 107, 21, 0.25),
+               0 16px 48px rgba(229, 107, 21, 0.18),
+               0 4px 16px rgba(0, 0, 0, 0.4);
+       }
+
+       .animate-float {
+           animation: float 4s ease-in-out infinite;
+       }
+
+       .animate-glow {
+           animation: glow 2s ease-in-out infinite;
+       }
+
+       /* ANIMATIONS */
+       @keyframes float {
+
+           0%,
+           100% {
+               transform: translateY(0px) rotate(-3deg);
+           }
+
+           50% {
+               transform: translateY(-18px) rotate(3deg);
+           }
+       }
+
+       @keyframes glow {
+           from {
+               box-shadow: 0 0 20px #E56B1540;
+           }
+
+           to {
+               box-shadow: 0 0 60px #E56B1580, 0 0 100px #E56B1530;
+           }
+       }
+
+       
