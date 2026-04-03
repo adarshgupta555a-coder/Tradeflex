@@ -4,7 +4,7 @@ const Ticker = () => {
     return (
         <div className="fixed top-16 left-0 right-0 z-40 bg-[#0d0d0d]/90 border-b border-[#E56B15]/10 py-1.5 overflow-hidden">
             <div className="ticker-wrap">
-                <div className="ticker-inner text-xs text-white/50 font-medium">
+                <div className="ticker-inner text-xs text-white/50 font-medium marquee-track">
                     <marquee behavior="" direction="" loop="infinite">
                     <span className="mx-6 text-green-400">
                         BTC/USD <span className="text-white/80">$67,430</span> ▲ 2.4%
